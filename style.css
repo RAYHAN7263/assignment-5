@@ -1,0 +1,114 @@
+* { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', sans-serif; }
+body { background-color: #f6f8fa; }
+
+/* Login */
+.login-container { background: white; padding: 40px; border-radius: 10px; width: 350px; box-shadow: 0 4px 15px rgba(0,0,0,0.1); margin: 100px auto; text-align: center; }
+.logo { width: 50px; margin-bottom: 15px; }
+.input-group { text-align: left; margin-bottom: 15px; }
+label { display: block; font-weight: bold; margin-bottom: 5px; font-size: 14px; }
+input { width: 100%; padding: 10px; border: 1px solid #ddd; border-radius: 6px; outline: none; }
+.sign-in-btn { width: 100%; padding: 12px; background: #4c00ff; color: white; border: none; border-radius: 6px; cursor: pointer; font-weight: bold; }
+.demo-box { margin-top: 15px; font-size: 12px; color: #666; background: #f3f4f6; padding: 10px; }
+
+/* Dashboard Navbar */
+/* নেভিগেশন বার সেটিংস */
+.navbar { 
+    display: flex; 
+    justify-content: space-between; 
+    padding: 15px 50px; 
+    background: white; 
+    border-bottom: 1px solid #ddd; 
+    align-items: center; 
+}
+
+/* ডান পাশের কন্টেইনার (সার্চ বার + বাটন) */
+.nav-right {
+    display: flex;
+    align-items: center;
+    gap: 15px; /* সার্চ বার এবং বাটনের মাঝখানের দূরত্ব */
+}
+
+/* সার্চ বার স্টাইল */
+.search-container { 
+    position: relative; 
+}
+
+.search-icon { 
+    position: absolute; 
+    left: 10px; 
+    top: 50%; 
+    transform: translateY(-50%); /* আইকনটি মাঝখানে রাখার জন্য */
+    color: #888; 
+    font-size: 14px; 
+}
+
+.search-container input { 
+    padding: 8px 12px 8px 35px; 
+    width: 250px; 
+    background: #f6f8fa; 
+    border: 1px solid #ddd; 
+    border-radius: 6px; 
+    outline: none;
+    font-size: 14px;
+}
+
+/* নিউ ইস্যু বাটন */
+.new-issue-btn { 
+    background: #4c00ff; 
+    color: white; 
+    border: none; 
+    padding: 9px 18px; 
+    border-radius: 6px; 
+    cursor: pointer; 
+    font-weight: bold; 
+    white-space: nowrap; /* লেখা যেন ভেঙে না যায় */
+}
+/* Filter & Header */
+.container { padding: 30px 50px; }
+.filter-buttons { background: white; padding: 5px; border-radius: 8px; display: inline-block; border: 1px solid #ddd; margin-bottom: 20px; }
+.filter-btn { padding: 8px 25px; border: none; background: none; cursor: pointer; border-radius: 6px; font-weight: 500; }
+.filter-btn.active { background: #4c00ff !important; color: white !important; }
+
+.issue-header { background: white; padding: 20px; border-radius: 8px 8px 0 0; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #eee; }
+.icon-box { background: #e0d4ff; padding: 15px; border-radius: 50%; color: #4c00ff; margin-right: 15px; }
+.dot-open { color: #2da44e; margin-right: 15px; font-weight: bold; }
+.dot-closed { color: #8250df; font-weight: bold; }
+
+/* Issues Grid & Cards */
+.issues-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 20px; background: white; padding: 25px; border-radius: 0 0 8px 8px; }
+.issue-card { background: white; border: 1px solid #eee; border-radius: 12px; padding: 15px; transition: 0.3s; position: relative; cursor: pointer; }
+.issue-card:hover { transform: translateY(-5px); box-shadow: 0 8px 20px rgba(0,0,0,0.08); }
+
+.issue-card.open { border-top: 5px solid #2da44e !important; }
+.issue-card.closed { border-top: 5px solid #8250df !important; }
+
+.priority { font-size: 10px; font-weight: bold; padding: 2px 10px; border-radius: 20px; text-transform: uppercase; float: right; }
+.high { background: #ffeef0; color: #cf222e; }
+.medium { background: #fff8c5; color: #9a6700; }
+.low { background: #dafbe1; color: #1a7f37; }
+
+.labels { margin: 15px 0; display: flex; gap: 8px; clear: both; }
+.label { font-size: 10px; padding: 4px 10px; border-radius: 5px; font-weight: bold; border: 1px solid transparent; }
+.bug { background: #ffeef0; color: #d73a4a; border-color: #d73a4a; }
+.help { background: #fff8c5; color: #0052cc; border-color: #0052cc; }
+
+.card-footer { font-size: 11px; color: #888; border-top: 1px solid #f0f0f0; padding-top: 10px; margin-top: 10px; }
+
+/* Modal Styles */
+.modal { display: none; position: fixed; z-index: 3000; left: 0; top: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.5); }
+.modal-content { background: white; margin: 10% auto; padding: 30px; border-radius: 12px; width: 500px; box-shadow: 0 5px 30px rgba(0,0,0,0.3); }
+.modal-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
+.close-x { background: none; border: none; font-size: 24px; cursor: pointer; color: #999; }
+.status-badge { color: white; padding: 3px 10px; border-radius: 20px; font-size: 12px; }
+.modal-meta { margin-bottom: 15px; display: flex; align-items: center; gap: 10px; }
+.modal-description { font-size: 14px; color: #555; line-height: 1.6; margin-bottom: 25px; border-bottom: 1px solid #eee; padding-bottom: 20px; }
+.modal-footer-info { display: flex; gap: 40px; background: #f8f9fa; padding: 15px; border-radius: 8px; }
+.footer-label { display: block; font-size: 11px; color: #888; margin-bottom: 4px; }
+.footer-value { font-weight: bold; color: #333; font-size: 14px; }
+.priority-badge { color: white; padding: 2px 8px; border-radius: 4px; font-size: 11px; font-weight: bold; }
+.modal-close-btn { background: #4c00ff; color: white; border: none; padding: 10px 25px; border-radius: 6px; cursor: pointer; font-weight: bold; float: right; }
+
+/* Loading Animation */
+.overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: white; display: flex; flex-direction: column; justify-content: center; align-items: center; z-index: 4000; }
+.spinner { border: 4px solid #f3f3f3; border-top: 4px solid #4c00ff; border-radius: 50%; width: 45px; height: 45px; animation: spin 1s linear infinite; margin-bottom: 10px; }
+@keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }

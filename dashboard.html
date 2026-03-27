@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - GitHub Issues Tracker</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body class="dashboard-body">
+    <div id="loading-overlay" class="overlay">
+        <div class="spinner"></div>
+        <p>Loading Issues...</p>
+    </div>
+
+    <nav class="navbar">
+    <div class="nav-left">
+        <i class="fab fa-github logo-icon" style="font-size: 24px;"></i>
+        <span class="brand-name">GitHub Issues Tracker</span>
+    </div>
+    <div class="nav-right">
+        <div class="search-container">
+            <i class="fas fa-search search-icon"></i>
+            <input type="text" id="searchInput" placeholder="Search issues...">
+        </div>
+        <button class="new-issue-btn">+ New Issue</button>
+    </div>
+</nav>
+
+    <div class="container">
+        <div class="filter-section">
+            <div class="filter-buttons">
+                <button class="filter-btn active" id="btn-all">All</button>
+                <button class="filter-btn" id="btn-open">Open</button>
+                <button class="filter-btn" id="btn-closed">Closed</button>
+            </div>
+        </div>
+
+        <div class="issue-header">
+            <div class="header-info">
+                <div class="icon-box"><i class="fas fa-bug"></i></div>
+                <div>
+                    <h2 id="issue-count">50 Issues</h2>
+                    <p>Track and manage your project issues</p>
+                </div>
+            </div>
+            <div class="status-indicators">
+                <span class="dot-open">● Open</span>
+                <span class="dot-closed">● Closed</span>
+            </div>
+        </div>
+
+        <div class="issues-grid" id="issuesGrid"></div>
+    </div>
+
+    <div id="issueModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="modalTitle">Fix Navigation Menu</h2>
+                <button id="closeModalBtn" class="close-x">&times;</button>
+            </div>
+            <div class="modal-meta">
+                <span id="modalStatusLabel" class="status-badge">Opened</span>
+                <span class="meta-text">• Opened by Fahim Ahmed • 22/02/2026</span>
+            </div>
+            <div class="modal-labels">
+                <span class="label bug">BUG</span>
+                <span class="label help">HELP WANTED</span>
+            </div>
+            <p class="modal-description">
+                The navigation menu doesn't collapse properly on mobile devices. Need to fix the responsive behavior across all device sizes.
+            </p>
+            <div class="modal-footer-info">
+                <div class="footer-item">
+                    <span class="footer-label">Assignee:</span>
+                    <span class="footer-value">Fahim Ahmed</span>
+                </div>
+                <div class="footer-item">
+                    <span class="footer-label">Priority:</span>
+                    <span id="modalPriorityLabel" class="priority-badge">HIGH</span>
+                </div>
+            </div>
+            <div style="text-align: right; margin-top: 20px;">
+                <button id="closeBtn" class="modal-close-btn">Close</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
